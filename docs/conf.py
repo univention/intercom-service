@@ -12,10 +12,10 @@ https://www.sphinx-doc.org/en/master/usage/configuration.html
 """
 
 # included
-from datetime import date
 import os
 import subprocess
 import sys
+from datetime import date
 
 # 3rd-party
 import yaml
