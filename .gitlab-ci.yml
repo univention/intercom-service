@@ -1,5 +1,4 @@
 ---
-
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: 2023-2025 Univention GmbH
 
@@ -74,6 +73,8 @@ pre-semantic-release:
 
 trigger-docs:
   stage: "trigger"
+  needs:
+    - pre-semantic-release
   variables:
     PUBLIC_RELEASE: "${PUBLIC_RELEASE}"
     DOCS_DIR: "docs"
@@ -145,12 +146,12 @@ create_app_version:
     - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+$/'
       variables:
         ENVIRONMENT_NAME: "release-app/${APP_ID}_$CI_COMMIT_TAG"
-    - if: '$CI_MERGE_REQUEST_ID'
+    - if: "$CI_MERGE_REQUEST_ID"
       when: "manual"
       allow_failure: true
       variables:
         ENVIRONMENT_NAME: "branch-app/${APP_ID}_$CI_COMMIT_REF_SLUG"
-    - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
+    - if: "$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH"
       variables:
         ENVIRONMENT_NAME: "staging-app/${APP_ID}_999.0.0-staging"
 
@@ -167,5 +168,4 @@ update_appcenter:
 send_chat_message:
   rules:
     - when: never
-
 ...
