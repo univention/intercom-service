@@ -8,7 +8,7 @@ variables:
 
 include:
   - project: "univention/dev/nubus-for-k8s/common-ci"
-    ref: "v1.72.2"
+    ref: "v1.73.0"
     file:
       - "defaults/stages.yaml"
       - "defaults/nubus-workflow.yaml"
@@ -19,12 +19,12 @@ include:
       - "templates/tagged-release.yaml"
       - "jobs/package-and-publish-helm-charts-external.yaml"
       - "templates/sonarqube.yaml"
-  - component: "$CI_SERVER_FQDN/univention/dev/nubus-for-k8s/common-ci/vul-man@v1.72.2"
+  - component: "$CI_SERVER_FQDN/univention/dev/nubus-for-k8s/common-ci/vul-man@v1.73.0"
     inputs:
       helm_chart_name: "intercom-service"
       helm_values: "--helm-values ${CI_PROJECT_DIR}/helm/intercom-service/linter_values.yaml"
       branch_scan: "manual"
-  - component: "$CI_SERVER_FQDN/univention/dev/tooling/ci-components/app-release@2.28.0"
+  - component: "$CI_SERVER_FQDN/univention/dev/tooling/ci-components/app-release@2.29.0"
     inputs:
       app_id: "intercom-service"
       ucs_base_version: "5.0"
